@@ -18,7 +18,6 @@ import * as bip39 from 'bip39'
 import { DisposalError, NotImplementedError, ValueError } from '../errors.js'
 
 /** @typedef {import('../protocols/errors.js').IdentityError} IdentityError */
-/** @typedef {import('../errors.js').ProviderError} ProviderError */
 
 /**
  * A chain's configuration for its identity manager (e.g., the network and where its identity providers are listed).
@@ -97,7 +96,7 @@ export class IIdentityManager {
    * Returns the identity providers the user can verify with.
    *
    * @returns {Promise<IdentityProvider[]>} The identity providers.
-   * @throws {ProviderError} If the list of providers cannot be read.
+   * @throws {IdentityError} With reason PROVIDER_ERROR if the list of providers cannot be read.
    */
   async getProviders () {
     throw new NotImplementedError('getProviders()')
@@ -134,7 +133,7 @@ export class IIdentityManager {
    *
    * @returns {Promise<IdentitySummary[]>} The identities found, each with its accounts.
    * @throws {DisposalError} If the identity manager has been disposed.
-   * @throws {ProviderError} If a provider or the chain cannot be reached.
+   * @throws {IdentityError} With reason PROVIDER_ERROR or CHAIN_ERROR if a provider or the chain cannot be reached.
    */
   async recover () {
     throw new NotImplementedError('recover()')
@@ -281,7 +280,7 @@ export default class IdentityManager {
    *
    * @abstract
    * @returns {Promise<IdentityProvider[]>} The identity providers.
-   * @throws {ProviderError} If the list of providers cannot be read.
+   * @throws {IdentityError} With reason PROVIDER_ERROR if the list of providers cannot be read.
    */
   async getProviders () {
     throw new NotImplementedError('getProviders()')
@@ -321,7 +320,7 @@ export default class IdentityManager {
    * @abstract
    * @returns {Promise<IdentitySummary[]>} The identities found, each with its accounts.
    * @throws {DisposalError} If the identity manager has been disposed.
-   * @throws {ProviderError} If a provider or the chain cannot be reached.
+   * @throws {IdentityError} With reason PROVIDER_ERROR or CHAIN_ERROR if a provider or the chain cannot be reached.
    */
   async recover () {
     throw new NotImplementedError('recover()')

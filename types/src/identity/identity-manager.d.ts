@@ -1,5 +1,4 @@
 /** @typedef {import('../protocols/errors.js').IdentityError} IdentityError */
-/** @typedef {import('../errors.js').ProviderError} ProviderError */
 /**
  * A chain's configuration for its identity manager (e.g., the network and where its identity providers are listed).
  *
@@ -67,7 +66,7 @@ export interface IIdentityManager {
      * Returns the identity providers the user can verify with.
      *
      * @returns {Promise<IdentityProvider[]>} The identity providers.
-     * @throws {ProviderError} If the list of providers cannot be read.
+     * @throws {IdentityError} With reason PROVIDER_ERROR if the list of providers cannot be read.
      */
     getProviders(): Promise<IdentityProvider[]>;
     /**
@@ -95,7 +94,7 @@ export interface IIdentityManager {
      *
      * @returns {Promise<IdentitySummary[]>} The identities found, each with its accounts.
      * @throws {DisposalError} If the identity manager has been disposed.
-     * @throws {ProviderError} If a provider or the chain cannot be reached.
+     * @throws {IdentityError} With reason PROVIDER_ERROR or CHAIN_ERROR if a provider or the chain cannot be reached.
      */
     recover(): Promise<IdentitySummary[]>;
     /**
@@ -198,7 +197,7 @@ export default abstract class IdentityManager implements IIdentityManager {
      *
      * @abstract
      * @returns {Promise<IdentityProvider[]>} The identity providers.
-     * @throws {ProviderError} If the list of providers cannot be read.
+     * @throws {IdentityError} With reason PROVIDER_ERROR if the list of providers cannot be read.
      */
     abstract getProviders(): Promise<IdentityProvider[]>;
     /**
@@ -229,7 +228,7 @@ export default abstract class IdentityManager implements IIdentityManager {
      * @abstract
      * @returns {Promise<IdentitySummary[]>} The identities found, each with its accounts.
      * @throws {DisposalError} If the identity manager has been disposed.
-     * @throws {ProviderError} If a provider or the chain cannot be reached.
+     * @throws {IdentityError} With reason PROVIDER_ERROR or CHAIN_ERROR if a provider or the chain cannot be reached.
      */
     abstract recover(): Promise<IdentitySummary[]>;
     /**
@@ -282,7 +281,6 @@ export default abstract class IdentityManager implements IIdentityManager {
     dispose(): void;
 }
 export type IdentityError = import("../protocols/errors.js").IdentityError;
-export type ProviderError = import("../errors.js").ProviderError;
 /**
  * A chain's configuration for its identity manager (e.g., the network and where its identity providers are listed).
  */
